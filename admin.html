@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin - Neli Make Up</title>
+    <link rel="stylesheet" href="tambahan.css">
+</head>
+<body class="admin">
+    <div id="layar-login" class="login-box">
+        <h1>Login Admin</h1>
+        <form id="form-login">
+            <label for="username">Username</label>
+            <input type="text" id="username" required>
+
+            <label for="password">Password</label>
+            <input type="password" id="password" required>
+
+            <p id="pesan-login" class="pesan-form error" hidden></p>
+            <button type="submit" id="btn-login">Masuk</button>
+        </form>
+    </div>
+
+    <div id="layar-admin" hidden>
+        <header class="admin-bar">
+            <h1>Panel Admin - Neli Make Up</h1>
+            <div>
+                <button type="button" class="sekunder" id="btn-muat">Muat Ulang</button>
+                <button type="button" class="bahaya" id="btn-keluar">Keluar</button>
+            </div>
+        </header>
+
+        <main class="admin-wrap">
+            <div id="tabs" class="tabs" role="tablist">
+                <button type="button" data-tab="pesanan" aria-selected="true">Pesanan</button>
+                <button type="button" data-tab="jadwal" aria-selected="false">Jadwal</button>
+                <button type="button" data-tab="pelanggan" aria-selected="false">Pelanggan</button>
+                <button type="button" data-tab="layanan" aria-selected="false">Layanan</button>
+            </div>
+            <div id="isi-tab"></div>
+        </main>
+    </div>
+
+    <div id="toast" role="status" aria-live="polite"></div>
+
+    <script src="config.js"></script>
+    <script src="admin.js"></script>
+</body>
+</html>
