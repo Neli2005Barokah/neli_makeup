@@ -191,13 +191,13 @@
     var btn = $('btn-kirim');
     var payload = {
       action: 'pesan',
-      nama: $('nama').value,
-      no_whatsapp: $('no_whatsapp').value,
-      id_layanan: $('layanan-pilihan').value,
-      tanggal: $('tanggal').value,
-      jam: $('jam').value,
-      lokasi: $('lokasi').value,
-      catatan: $('catatan').value,
+      nama: $('nama') ? $('nama').value : '',
+      no_whatsapp: $('no_whatsapp') ? $('no_whatsapp').value : '',
+      id_layanan: $('layanan-pilihan') ? $('layanan-pilihan').value : '',
+      tanggal: $('tanggal') ? $('tanggal').value : '',
+      jam: $('jam') ? $('jam').value : '',
+      lokasi: $('lokasi') ? $('lokasi').value : '',
+      catatan: $('catatan') ? $('catatan').value : '',
       website: $('website') ? $('website').value : ''
     };
 
@@ -206,42 +206,49 @@
       btn.textContent = 'Mengirim...';
     }
 
-    apiPost(payload).then(function (res) {
-      if (!res || !res.ok) {
-        throw new Error((res && res.pesan) || 'Gagal menyimpan pesanan');
-      }
-      var form = $('form-booking');
-      var box = $('konfirmasi-pesanan');
-      if (form) form.hidden = true;
-      if (box) {
-        box.hidden = false;
-        box.innerHTML = '<h3>Pesanan Berhasil Dikirim</h3>' +
-          '<p>Kode Pesanan: <strong>' + esc(res.id_pesanan) + '</strong></p>' +
-          '<p>Layanan: <strong>' + esc(res.layanan) + '</strong></p>' +
-          '<p>Jadwal: <strong>' + esc(res.tanggal) + ' pukul ' + esc(res.jam_mulai) + ' - ' + esc(res.jam_selesai) + '</strong></p>' +
-          '<button type="button" class="btn btn-ghost" id="btn-pesan-lagi">Buat Pesanan Lain</button>';
-        var lagi = $('btn-pesan-lagi');
-        if (lagi) {
-          lagi.addEventListener('click', function () {
-            box.hidden = true;
-            if (form) {
-              form.reset();
-              form.hidden = false;
-            }
-            jadwalTerisi = [];
-            renderJam();
-          });
+    apiPost(payload)
+      .then(function (res) {
+        if (!res || !res.ok) {
+          throw new Error((res && res.pesan) || 'Gagal menyimpan pesanan ke database.');
         }
-      }
-      muatJadwal();
-    }).catch(function (err) {
-      tampilPesan(err.message || 'Terjadi kesalahan saat mengirim pesanan.', 'error');
-    }).then(function () {
-      if (btn) {
-        btn.disabled = false;
-        btn.textContent = 'Kirim Pesanan';
-      }
-    });
+        var form = $('form-booking');
+        var box = $('konfirmasi-pesanan');
+        if (form) form.hidden = true;
+        if (box) {
+          box.hidden = false;
+          box.innerHTML = '<h3>Terima Kasih! Pesanan Berhasil Dikirim</h3>' +
+            '<p>Terima kasih sudah mengisi formulir booking di Neli Make Up.</p>' +
+            '<p>Kode Pesanan: <strong>' + esc(res.id_pesanan) + '</strong></p>' +
+            '<p>Layanan: <strong>' + esc(res.layanan) + '</strong></p>' +
+            '<p>Jadwal: <strong>' + esc(res.tanggal) + ' pukul ' + esc(res.jam_mulai) + ' - ' + esc(res.jam_selesai) + '</strong></p>' +
+            '<button type="button" class="btn btn-ghost" id="btn-pesan-lagi">Buat Pesanan Lain</button>';
+          var lagi = $('btn-pesan-lagi');
+          if (lagi) {
+            lagi.addEventListener('click', function () {
+              box.hidden = true;
+              if (form) {
+                form.reset();
+                form.hidden = false;
+              }
+              jadwalTerisi = [];
+              renderJam();
+            });
+          }
+        }
+        muatJadwal();
+      })
+      .catch(function (err) {
+        var msg = (err && err.message) ? err.message : 'Gagal terhubung ke server. Periksa koneksi atau deployment Apps Script.';
+        tampilPesan('Gagal mengirim pesanan: ' + msg, 'error');
+        var el = $('pesan-form');
+        if (el) el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      })
+      .finally(function () {
+        if (btn) {
+          btn.disabled = false;
+          btn.textContent = 'Kirim Pesanan';
+        }
+      });
   }
 
   document.addEventListener('DOMContentLoaded', function () {
