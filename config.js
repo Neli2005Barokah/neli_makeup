@@ -1,0 +1,2 @@
+// Konfigurasi endpoint Google Apps Script (Web App URL berakhiran /exec)
+var API_URL = 'https://script.google.com/macros/s/AKfycbw664DHnkAibqIMn2t9GJc74YMXGtGG_6T6fuxeE5JEDh1eeQ-iuya59DJYUgRPR3sP/exec';
